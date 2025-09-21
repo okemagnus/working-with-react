@@ -1,42 +1,124 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* Base Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f9fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Sidebar (desktop default) */
+.sidebar {
+  width: 220px;
+  background: #343a40;
+  color: #fff;
+  padding: 20px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.sidebar h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-bottom: 1px solid #495057;
+  padding-bottom: 8px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.sidebar ul {
+  list-style: none;
+  padding: 0;
 }
 
+.sidebar li {
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar li:hover {
+  background: #495057;
+}
+
+.sidebar li.active {
+  background: #007bff;
+  font-weight: bold;
+}
+
+/* Main content */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+.content h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Card style */
 .card {
-  padding: 2em;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.read-the-docs {
-  color: #888;
+/* --------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------- */
+
+/* Small screens: Sidebar becomes top-nav */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    overflow-x: auto;
+  }
+
+  .sidebar h2 {
+    display: none; /* hide title for compactness */
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .sidebar li {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+/* Extra small screens (phones < 480px) */
+@media (max-width: 480px) {
+  .sidebar ul {
+    gap: 5px;
+  }
+
+  .sidebar li {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .content h1 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 15px;
+  }
 }
